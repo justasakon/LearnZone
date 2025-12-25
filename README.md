@@ -92,7 +92,7 @@ npm start
 1. Admin
 - Navigate to the Admin Dashboard (http://localhost:5173).
 2. Client
-- Open the Frontend Interface (http://localhost:5174.
+- Open the Frontend Interface (http://localhost:5174).
 
 
 ## Screenshots
@@ -122,3 +122,4 @@ npm start
 ![image alt](https://github.com/MrTharinduDasantha/Library-Management-System/blob/8963aa89b0e08911f7c9719882afd169bd9fa958/Img%20-%2023.png)
 
 <h4 align="center"> Don't forget to leave a star ⭐️ </h4>
+
