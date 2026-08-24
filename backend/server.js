@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
+import seedAdmin from "./utils/seedAdmin.js";
 import authRoutes from "./routes/authRoutes.js";
 import bookRoutes from "./routes/bookRoutes.js";
 import downloadRequestRoutes from "./routes/downloadRequestRoutes.js";
@@ -12,7 +13,10 @@ import { fileURLToPath } from "url";
 dotenv.config();
 
 // Connect to MongoDB database
-connectDB();
+await connectDB();
+
+// Seed the admin account from .env if it doesn't exist
+await seedAdmin();
 
 // Initialize the express app
 const app = express();
