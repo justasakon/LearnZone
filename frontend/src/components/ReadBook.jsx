@@ -14,6 +14,7 @@ import "react-pdf/dist/esm/Page/TextLayer.css";
 import toast from "react-hot-toast";
 import authorImage from "../assets/author.png";
 import spendTimeImage from "../assets/spend_time.png";
+import API_URL from "../config";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
@@ -119,7 +120,7 @@ const ReadBook = () => {
       >
         {book?.pdf ? (
           <Document
-            file={`http://localhost:5000${book.pdf}`}
+            file={`${API_URL}${book.pdf}`}
             onLoadSuccess={onDocumentLoadSuccess}
             className={
               isTwoPageView

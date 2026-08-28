@@ -7,10 +7,10 @@ const Hero = () => {
       {/* Left Section */}
       <div className="md:w-1/2 space-y-8">
         <h1 className="text-4xl md:text-5xl font-bold text-gray-800">
-          Library Management System
+          LearnZone Management System
         </h1>
         <p className="text-lg text-gray-600">
-          Our Library Management System simplifies the process of managing and
+          Our LearnZone Management System simplifies the process of managing and
           accessing books. Admins can upload, update, and manage books, while
           users can explore, like, and request books for reading or downloading.
           Join us to experience a seamless library experience !
@@ -27,7 +27,7 @@ const Hero = () => {
       <div className="md:w-1/2 mt-8 md:mt-0">
         <img
           src={heroImg}
-          alt="Library Management System"
+          alt="LearnZone Management System"
           className="w-full h-auto object-cover"
         />
       </div>

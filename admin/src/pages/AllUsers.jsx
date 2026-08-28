@@ -3,6 +3,7 @@ import { useAdminApi } from "../hooks/useAdminApi";
 import toast from "react-hot-toast";
 import { FaUserCircle, FaSadTear } from "react-icons/fa";
 import LoadingSpinner from "../components/LoadingSpinner";
+import API_URL from "../config";
 
 const AllUsers = () => {
   const [users, setUsers] = useState([]);
@@ -75,7 +76,7 @@ const AllUsers = () => {
                     <div className="flex justify-center">
                       {user.profilePicture ? (
                         <img
-                          src={`http://localhost:5000${user.profilePicture}`}
+                          src={`${API_URL}${user.profilePicture}`}
                           alt={user.name}
                           className="w-12 h-12 rounded-full object-cover"
                         />

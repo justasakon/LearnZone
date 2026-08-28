@@ -12,7 +12,7 @@ const About = () => {
       <div className="md:w-1/2 md:pl-10 mt-8 md:mt-0 space-y-8">
         <h1 className="text-4xl font-bold text-gray-800">About Us</h1>
         <p className="text-lg text-gray-600">
-          Our Library Management System allows administrators to efficiently
+          Our LearnZone Management System allows administrators to efficiently
           manage books by adding, editing, and deleting book details. Admins can
           also oversee registered users and other admins within the system.
         </p>

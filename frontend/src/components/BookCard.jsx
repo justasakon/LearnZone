@@ -8,6 +8,7 @@ import { TiDownload } from "react-icons/ti";
 import { useUserApi } from "../hooks/useUserApi";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import API_URL from "../config";
 
 const BookCard = ({ book, user }) => {
   const [likes, setLikes] = useState(book.likes);
@@ -105,7 +106,7 @@ const BookCard = ({ book, user }) => {
   const handleDownload = async () => {
     if (downloadStatus === "accepted") {
       try {
-        const response = await fetch(`http://localhost:5000${book.pdf}`);
+        const response = await fetch(`${API_URL}${book.pdf}`);
         const blob = await response.blob();
         const link = document.createElement("a");
         link.href = window.URL.createObjectURL(blob);
@@ -127,7 +128,7 @@ const BookCard = ({ book, user }) => {
     <div className="border-2 border-gray-200 rounded-lg shadow overflow-hidden p-4 flex flex-col items-center">
       {/* Cover Image */}
       <img
-        src={`http://localhost:5000${book.coverImage}`}
+        src={`${API_URL}${book.coverImage}`}
         alt={book.title}
         className="w-40 h-60 rounded-lg shadow"
       />

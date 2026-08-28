@@ -29,7 +29,7 @@ const Navbar = () => {
       {/* Left Side */}
       <Link to="/" className="flex items-center space-x-3 hover:text-blue-400">
         <ImLibrary className="text-2xl" />
-        <span className="text-xl font-extrabold">L M S</span>
+        <span className="text-xl font-extrabold">LearnZone</span>
       </Link>
 
       {/* Search Bar (Only on "/books" route) */}

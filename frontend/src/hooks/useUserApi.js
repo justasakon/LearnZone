@@ -11,6 +11,10 @@ export const useUserApi = () => {
       return response.data;
     } catch (error) {
       if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
     }
   };
 
@@ -26,6 +30,10 @@ export const useUserApi = () => {
       return response.data;
     } catch (error) {
       if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
     }
   };
 
@@ -35,6 +43,10 @@ export const useUserApi = () => {
       return response.data;
     } catch (error) {
       if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
     }
   };
 
@@ -44,6 +56,10 @@ export const useUserApi = () => {
       return response.data;
     } catch (error) {
       if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
     }
   };
 
@@ -53,6 +69,10 @@ export const useUserApi = () => {
       return response.data;
     } catch (error) {
       if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
     }
   };
 
@@ -62,6 +82,10 @@ export const useUserApi = () => {
       return response.data;
     } catch (error) {
       if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
     }
   };
 
@@ -71,6 +95,10 @@ export const useUserApi = () => {
       return response.data;
     } catch (error) {
       if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
     }
   };
 
@@ -83,6 +111,10 @@ export const useUserApi = () => {
       return response.data;
     } catch (error) {
       if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
     }
   };
 
@@ -94,6 +126,10 @@ export const useUserApi = () => {
       return response.data;
     } catch (error) {
       if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
     }
   };
 

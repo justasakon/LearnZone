@@ -4,6 +4,7 @@ import waveGif from "../assets/wave_hand.gif";
 import { FaUserCircle, FaSadTear } from "react-icons/fa";
 import toast from "react-hot-toast";
 import LoadingSpinner from "../components/LoadingSpinner";
+import API_URL from "../config";
 
 const Profile = () => {
   const { fetchUserProfile } = useAdminApi();
@@ -35,7 +36,7 @@ const Profile = () => {
           {/* Profile Picture or User Icon */}
           {user.profilePicture ? (
             <img
-              src={`http://localhost:5000${user.profilePicture}`}
+              src={`${API_URL}${user.profilePicture}`}
               alt="Profile Picture"
               className="w-28 h-28 rounded-full mx-auto object-cover border-4 border-blue-400"
             />

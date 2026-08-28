@@ -4,6 +4,7 @@ import { RiImageAddFill, RiDeleteBack2Fill } from "react-icons/ri";
 import { FaFilePdf } from "react-icons/fa";
 import toast from "react-hot-toast";
 import { useAdminApi } from "../hooks/useAdminApi";
+import API_URL from "../config";
 
 const BookForm = () => {
   const { fetchBookById, addBook, updateBook } = useAdminApi();
@@ -35,10 +36,10 @@ const BookForm = () => {
         category: response.book.category,
       });
       if (response.book.coverImage) {
-        setCoverImage(`http://localhost:5000${response.book.coverImage}`);
+        setCoverImage(`${API_URL}${response.book.coverImage}`);
       }
       if (response.book.pdf) {
-        setPdfPreview(`http://localhost:5000${response.book.pdf}`);
+        setPdfPreview(`${API_URL}${response.book.pdf}`);
       }
     } else {
       toast.error(response.message);

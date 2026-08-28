@@ -6,7 +6,7 @@ const Footer = () => {
   return (
     <footer className="bg-gray-800 text-white px-6 py-4  flex justify-between items-center">
       <div>
-        &copy; {new Date().getFullYear()} Library Management System - All Rights
+        &copy; {new Date().getFullYear()} LearnZone Management System - All Rights
         Reserved
       </div>
       <div className="flex space-x-4">

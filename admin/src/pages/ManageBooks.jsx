@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { useAdminApi } from "../hooks/useAdminApi";
 import LoadingSpinner from "../components/LoadingSpinner";
 import toast from "react-hot-toast";
+import API_URL from "../config";
 
 const ManageBooks = () => {
   const [books, setBooks] = useState([]);
@@ -99,7 +100,7 @@ const ManageBooks = () => {
                   <td className="px-6 py-4">
                     <div className="flex justify-center">
                       <img
-                        src={`http://localhost:5000${book.coverImage}`}
+                        src={`${API_URL}${book.coverImage}`}
                         alt={book.title}
                         className="w-16 h-24 object-fill"
                       />

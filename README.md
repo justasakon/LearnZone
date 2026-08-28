@@ -95,6 +95,24 @@ npm start
 - Open the Frontend Interface (http://localhost:5174).
 
 
+## Deployment (Vercel + Render)
+
+The repo is split into three independent apps: `frontend` (user SPA), `admin` (admin SPA), and `backend` (Express API). Deploy each separately.
+
+### Frontend / Admin (Vercel)
+- Create a Vercel project for each of `frontend` and `admin`.
+- **Root Directory:** `frontend` (or `admin`), **Framework:** Vite.
+- Build command `npm install && npm run build`, output directory `dist`.
+- Add an environment variable `VITE_API_URL` = your deployed backend URL (e.g. `https://your-backend.onrender.com`). If unset, it falls back to `http://localhost:5000`.
+- A `vercel.json` inside each app provides SPA rewrites so client-side routes (`/books`, `/about`, etc.) resolve correctly.
+
+### Backend (Render / Railway / any Node host)
+- Root directory `backend`, build `npm install`, start `node server.js`.
+- Required env vars: `PORT`, `MONGO_URI`, `JWT_SECRET`, and `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (used to seed the first admin on startup).
+- Set `CORS` as needed so the frontend/admin origins can call the API.
+- Uploaded book PDFs and cover images are served from `/uploads` on the backend, so the frontend builds their URLs from `VITE_API_URL`.
+
+
 ## Screenshots
 
 ![image alt](https://github.com/MrTharinduDasantha/Library-Management-System/blob/8963aa89b0e08911f7c9719882afd169bd9fa958/Img%20-%201.png)

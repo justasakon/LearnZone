@@ -4,6 +4,7 @@ import { IoLogOut } from "react-icons/io5";
 import { IoMdArrowDropdownCircle, IoMdArrowDropupCircle } from "react-icons/io";
 import { FaUserCircle } from "react-icons/fa";
 import waveGif from "../assets/wave_hand.gif";
+import API_URL from "../config";
 
 const ProfileDropDown = () => {
   const { userDetails, logout } = useContext(AuthContext);
@@ -43,7 +44,7 @@ const ProfileDropDown = () => {
       >
         {userDetails?.profilePicture ? (
           <img
-            src={`http://localhost:5000${userDetails.profilePicture}`}
+            src={`${API_URL}${userDetails.profilePicture}`}
             alt="Profile"
             className="w-10 h-10 rounded-full object-cover"
           />

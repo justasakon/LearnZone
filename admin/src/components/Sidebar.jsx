@@ -25,7 +25,7 @@ const Sidebar = () => {
           } hover:text-blue-400 transition-colors duration-300 ease-linear`}
         >
           <ImLibrary className="text-2xl" />
-          <span className="text-2xl font-extrabold">L M S</span>
+          <span className="text-2xl font-extrabold">LearnZone</span>
         </Link>
         <hr className="w-full border-[1px] border-white mt-5" />
       </div>
