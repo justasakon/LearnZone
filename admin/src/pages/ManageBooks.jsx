@@ -63,6 +63,9 @@ const ManageBooks = () => {
                   Title
                 </th>
                 <th scope="col" className="px-6 py-3">
+                  Type
+                </th>
+                <th scope="col" className="px-6 py-3">
                   Author
                 </th>
                 <th scope="col" className="px-6 py-3">
@@ -72,7 +75,7 @@ const ManageBooks = () => {
                   Likes
                 </th>
                 <th scope="col" className="px-6 py-3">
-                  Book Upload Date
+                  Upload Date
                 </th>
                 <th scope="col" className="px-6 py-3 text-center">
                   Cover Image
@@ -90,6 +93,17 @@ const ManageBooks = () => {
                 >
                   <td className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
                     {book.title}
+                  </td>
+                  <td className="px-6 py-4">
+                    <span
+                      className={`px-2 py-1 rounded-md text-xs font-semibold ${
+                        book.type === "lecture"
+                          ? "bg-purple-100 text-purple-700"
+                          : "bg-green-100 text-green-700"
+                      }`}
+                    >
+                      {book.type === "lecture" ? "Lecture" : "Textbook"}
+                    </span>
                   </td>
                   <td className="px-6 py-4">{book.author}</td>
                   <td className="px-6 py-4">{book.category}</td>

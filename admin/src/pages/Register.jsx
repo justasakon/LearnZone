@@ -10,7 +10,7 @@ const Register = () => {
     name: "",
     email: "",
     password: "",
-    role: "admin",
+    role: "teacher",
     profilePicture: null,
   });
   const [showPassword, setShowPassword] = useState(false);
@@ -64,7 +64,7 @@ const Register = () => {
         onSubmit={handleSubmit}
         className="p-10 bg-white/60 rounded shadow-md w-96 space-y-6 backdrop-blur-sm"
       >
-        <h1 className="text-2xl font-bold text-center">Admin Register</h1>
+        <h1 className="text-2xl font-bold text-center">Teacher / Staff Register</h1>
         <div className="flex items-center justify-center">
           <input
             type="file"

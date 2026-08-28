@@ -4,6 +4,8 @@ import {
   login,
   getAllUsers,
   getUserProfile,
+  addUser,
+  deleteUser,
 } from "../controllers/authController.js";
 import {
   authMiddleware,
@@ -17,5 +19,15 @@ router.post("/register", upload.single("profilePicture"), register);
 router.post("/login", login);
 router.get("/users", authMiddleware, adminMiddleware, getAllUsers);
 router.get("/profile", authMiddleware, getUserProfile);
+
+// Admin user management
+router.post(
+  "/admin/add-user",
+  authMiddleware,
+  adminMiddleware,
+  upload.single("profilePicture"),
+  addUser
+);
+router.delete("/users/:id", authMiddleware, adminMiddleware, deleteUser);
 
 export default router;

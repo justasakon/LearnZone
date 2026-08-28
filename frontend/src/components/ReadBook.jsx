@@ -95,7 +95,7 @@ const ReadBook = () => {
   return (
     <div className="flex flex-col h-screen">
       {/* Top Row */}
-      <div className="absolute top-0 left-0 w-full z-10 flex justify-between items-center bg-black text-white p-4">
+      <div className="absolute top-0 left-0 w-full z-10 flex flex-wrap gap-2 justify-between items-center bg-black text-white p-4">
         <div className="flex items-center space-x-2">
           <img src={authorImage} alt="Author" className="w-8 h-8" />
           <div className="text-lg">{book?.author}</div>
@@ -157,7 +157,7 @@ const ReadBook = () => {
       </div>
 
       {/* Bottom Row */}
-      <div className="flex justify-between items-center bg-black p-4">
+      <div className="flex flex-wrap justify-between items-center gap-3 bg-black p-4">
         {/* Toggle Two-Page View and Back Button */}
         <div className="flex items-center space-x-4">
           <button

@@ -19,7 +19,7 @@ const authMiddleware = (req, res, next) => {
   }
 };
 
-// Miidleware to check if the user is an admin
+// Middleware to check if the user is an admin
 const adminMiddleware = (req, res, next) => {
   if (req.user.role !== "admin") {
     return res
@@ -29,4 +29,14 @@ const adminMiddleware = (req, res, next) => {
   next();
 };
 
-export { authMiddleware, adminMiddleware };
+// Middleware to check if the user is a teacher or an admin
+const teacherOrAdminMiddleware = (req, res, next) => {
+  if (req.user.role !== "admin" && req.user.role !== "teacher") {
+    return res.status(401).json({
+      message: "Access denied. Only teachers and admins can perform this action",
+    });
+  }
+  next();
+};
+
+export { authMiddleware, adminMiddleware, teacherOrAdminMiddleware };

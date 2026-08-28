@@ -1,18 +1,21 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { RiImageAddFill, RiDeleteBack2Fill } from "react-icons/ri";
-import { FaFilePdf } from "react-icons/fa";
+import { FaFilePdf, FaBookOpen, FaChalkboardTeacher } from "react-icons/fa";
 import toast from "react-hot-toast";
 import { useAdminApi } from "../hooks/useAdminApi";
 import API_URL from "../config";
 
 const BookForm = () => {
-  const { fetchBookById, addBook, updateBook } = useAdminApi();
+  const { fetchBookById, addBook, updateBook, fetchCategories } = useAdminApi();
   const [formData, setFormData] = useState({
     title: "",
     author: "",
     category: "",
+    type: "lecture",
+    description: "",
   });
+  const [categories, setCategories] = useState([]);
   const [coverImage, setCoverImage] = useState(null);
   const [coverImageFile, setCoverImageFile] = useState(null);
   const [pdfFile, setPdfFile] = useState(null);
@@ -22,10 +25,20 @@ const BookForm = () => {
   const { id } = useParams();
 
   useEffect(() => {
+    loadCategories();
     if (id) {
       fetchBookDetails();
     }
   }, [id]);
+
+  const loadCategories = async () => {
+    const response = await fetchCategories();
+    if (response.success) {
+      setCategories(response.categories);
+    } else {
+      toast.error(response.message);
+    }
+  };
 
   const fetchBookDetails = async () => {
     const response = await fetchBookById(id);
@@ -34,6 +47,8 @@ const BookForm = () => {
         title: response.book.title,
         author: response.book.author,
         category: response.book.category,
+        type: response.book.type || "book",
+        description: response.book.description || "",
       });
       if (response.book.coverImage) {
         setCoverImage(`${API_URL}${response.book.coverImage}`);
@@ -82,10 +97,17 @@ const BookForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!formData.title || !formData.author || !formData.category) {
+      toast.error("All fields are required", { position: "top-right" });
+      return;
+    }
+
     const formDataToSend = new FormData();
     formDataToSend.append("title", formData.title);
     formDataToSend.append("author", formData.author);
     formDataToSend.append("category", formData.category);
+    formDataToSend.append("type", formData.type);
+    formDataToSend.append("description", formData.description);
     if (coverImageFile) formDataToSend.append("coverImage", coverImageFile);
     if (pdfFile) formDataToSend.append("pdf", pdfFile);
 
@@ -98,7 +120,7 @@ const BookForm = () => {
 
     if (response.success) {
       toast.success(response.message, {
-        position: "bootom-right",
+        position: "bottom-right",
       });
       navigate("/manage-books");
     } else {
@@ -110,7 +132,51 @@ const BookForm = () => {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      {["title", "author", "category"].map((field) => (
+      {/* Content Type Selector */}
+      <div>
+        <label className="block text-sm font-semibold text-gray-700 mb-2">
+          Content Type
+        </label>
+        <div className="flex space-x-6">
+          <button
+            type="button"
+            onClick={() => setFormData({ ...formData, type: "lecture" })}
+            className={`flex items-center space-x-3 px-4 py-3 rounded-lg border-2 ${
+              formData.type === "lecture"
+                ? "border-blue-600 text-blue-700 bg-blue-50"
+                : "border-gray-300 text-gray-600"
+            } transition-colors duration-300 ease-linear cursor-pointer`}
+          >
+            <FaChalkboardTeacher className="text-xl" />
+            <span>
+              <span className="block font-semibold">Lecture</span>
+              <span className="text-sm text-gray-500">
+                Lesson notes and study material for students
+              </span>
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setFormData({ ...formData, type: "book" })}
+            className={`flex items-center space-x-3 px-4 py-3 rounded-lg border-2 ${
+              formData.type === "book"
+                ? "border-blue-600 text-blue-700 bg-blue-50"
+                : "border-gray-300 text-gray-600"
+            } transition-colors duration-300 ease-linear cursor-pointer`}
+          >
+            <FaBookOpen className="text-xl" />
+            <span>
+              <span className="block font-semibold">Textbook</span>
+              <span className="text-sm text-gray-500">
+                Reference books and reading materials
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* Text Fields */}
+      {["title", "author"].map((field) => (
         <div key={field} className="relative z-0 w-full group">
           <input
             type="text"
@@ -121,10 +187,51 @@ const BookForm = () => {
             placeholder=" "
           />
           <label className="absolute text-sm text-gray-500 transform -translate-y-6 scale-75 top-3 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:scale-75 peer-focus:-translate-y-6">
-            {field.charAt(0).toUpperCase() + field.slice(1)}
+            {field === "title"
+              ? "Title"
+              : formData.type === "lecture"
+              ? "Teacher / Facilitator"
+              : "Author"}
           </label>
         </div>
       ))}
+
+      {/* Subject / Category Dropdown */}
+      <div className="relative z-0 w-full group">
+        <select
+          name="category"
+          value={formData.category}
+          onChange={handleChange}
+          className="block py-2.5 px-0 w-full text-sm text-gray-900 outline-none bg-transparent border-0 border-b-2 border-gray-300 focus:border-blue-600 cursor-pointer"
+        >
+          <option value="" disabled>
+            Select a subject
+          </option>
+          {categories.map((category) => (
+            <option key={category._id} value={category.name}>
+              {category.name}
+            </option>
+          ))}
+        </select>
+        <label className="absolute text-sm text-gray-500 transform -translate-y-6 scale-75 top-3">
+          Subject / Category
+        </label>
+      </div>
+
+      {/* Description */}
+      <div className="relative z-0 w-full group">
+        <textarea
+          name="description"
+          value={formData.description}
+          onChange={handleChange}
+          rows="3"
+          className="block py-2.5 px-0 w-full text-sm text-gray-900 outline-none bg-transparent border-0 border-b-2 border-gray-300 focus:border-blue-600 peer resize-none"
+          placeholder=" "
+        />
+        <label className="absolute text-sm text-gray-500 transform -translate-y-6 scale-75 top-3 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:scale-75 peer-focus:-translate-y-6">
+          Short description (what students will learn)
+        </label>
+      </div>
 
       <div className="flex space-x-6">
         {/* Cover Image Upload */}
@@ -142,7 +249,7 @@ const BookForm = () => {
               className="cursor-pointer flex items-center space-x-2 text-gray-500"
             >
               <RiImageAddFill size={24} />
-              <span>Upload cover image of the book</span>
+              <span>Upload cover image</span>
             </label>
           </div>
 
@@ -180,7 +287,7 @@ const BookForm = () => {
               className="cursor-pointer flex items-center space-x-2 text-gray-500"
             >
               <FaFilePdf size={22} />
-              <span>Upload pdf of the book</span>
+              <span>Upload PDF file</span>
             </label>
           </div>
 
@@ -210,7 +317,7 @@ const BookForm = () => {
         type="submit"
         className="px-6 block ml-auto text-white bg-blue-600 py-2 rounded-lg hover:bg-blue-800 transition-colors duration-300 ease-linear cursor-pointer"
       >
-        {id ? "Update Book" : "Add Book"}
+        {id ? "Update Material" : "Upload Material"}
       </button>
     </form>
   );

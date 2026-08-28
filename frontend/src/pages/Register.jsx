@@ -57,14 +57,41 @@ const Register = () => {
 
   return (
     <div
-      className="flex items-center justify-center min-h-screen bg-cover bg-center"
+      className="flex items-center justify-center min-h-screen bg-cover bg-center px-4 py-8"
       style={{ backgroundImage: `url('/src/assets/background_img.jpg')` }}
     >
       <form
         onSubmit={handleSubmit}
-        className="p-10 bg-white/60 rounded shadow-md w-96 space-y-6 backdrop-blur-sm"
+        className="p-8 sm:p-10 bg-white/60 rounded shadow-md w-full max-w-md space-y-6 backdrop-blur-sm"
       >
-        <h1 className="text-2xl font-bold text-center">User Register</h1>
+        <div>
+          <h1 className="text-2xl font-bold text-center">Create Account</h1>
+          <p className="text-center text-sm text-gray-600 mt-2">
+            Choose the role that matches you. Admins are set up by the school.
+          </p>
+        </div>
+        {/* Role Selector */}
+        <div className="grid grid-cols-2 gap-4">
+          {[
+            { key: "user", label: "Student" },
+            { key: "teacher", label: "Teacher" },
+          ].map((role) => (
+            <button
+              key={role.key}
+              type="button"
+              onClick={() =>
+                setFormData({ ...formData, role: role.key })
+              }
+              className={`px-4 py-3 rounded-lg border-2 font-semibold transition-colors duration-300 ease-linear cursor-pointer ${
+                formData.role === role.key
+                  ? "border-blue-600 text-blue-700 bg-blue-50"
+                  : "border-gray-300 text-gray-600 hover:bg-gray-50"
+              }`}
+            >
+              {role.label}
+            </button>
+          ))}
+        </div>
         <div className="flex items-center justify-center">
           <input
             type="file"

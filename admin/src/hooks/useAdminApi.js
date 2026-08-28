@@ -50,6 +50,45 @@ export const useAdminApi = () => {
     }
   };
 
+  const fetchCategories = async () => {
+    try {
+      const response = await api.get("/api/categories/get-all-categories");
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
+  const addCategory = async (name) => {
+    try {
+      const response = await api.post("/api/categories/add-category", { name });
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
+  const deleteCategory = async (id) => {
+    try {
+      const response = await api.delete(`/api/categories/delete-category/${id}`);
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
   const addBook = async (formData) => {
     try {
       const response = await api.post("/api/books/add-book", formData, {
@@ -136,6 +175,36 @@ export const useAdminApi = () => {
     }
   };
 
+  const addUser = async (data) => {
+    try {
+      const response = await api.post("/api/auth/admin/add-user", data, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
+  const deleteUser = async (id) => {
+    try {
+      const response = await api.delete(`/api/auth/users/${id}`);
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
   const fetchDownloadRequests = async () => {
     try {
       const response = await api.get(
@@ -182,6 +251,9 @@ export const useAdminApi = () => {
   };
   return {
     fetchUserProfile,
+    fetchCategories,
+    addCategory,
+    deleteCategory,
     register,
     login,
     addBook,
@@ -190,6 +262,8 @@ export const useAdminApi = () => {
     fetchBookById,
     deleteBook,
     fetchAllUsers,
+    addUser,
+    deleteUser,
     fetchDownloadRequests,
     acceptDownloadRequest,
     rejectDownloadRequest,

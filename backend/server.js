@@ -3,8 +3,10 @@ import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import seedAdmin from "./utils/seedAdmin.js";
+import seedCategories from "./utils/seedCategories.js";
 import authRoutes from "./routes/authRoutes.js";
 import bookRoutes from "./routes/bookRoutes.js";
+import categoryRoutes from "./routes/categoryRoutes.js";
 import downloadRequestRoutes from "./routes/downloadRequestRoutes.js";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -17,6 +19,9 @@ await connectDB();
 
 // Seed the admin account from .env if it doesn't exist
 await seedAdmin();
+
+// Seed the default subject categories if none exist
+await seedCategories();
 
 // Initialize the express app
 const app = express();
@@ -33,6 +38,7 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/books", bookRoutes);
+app.use("/api/categories", categoryRoutes);
 app.use("/api/download-requests", downloadRequestRoutes);
 
 // Start the server

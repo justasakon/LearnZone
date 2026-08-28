@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { useUserApi } from "../hooks/useUserApi";
 import { AuthContext } from "../context/AuthContext";
 import { MdVisibility, MdVisibilityOff } from "react-icons/md";
+import { FaUserGraduate, FaChalkboardTeacher, FaUserShield } from "react-icons/fa";
 
 const Login = () => {
   const [credentials, setCredentials] = useState({ email: "", password: "" });
@@ -25,22 +26,55 @@ const Login = () => {
     const response = await login(credentials);
     if (response.success) {
       toast.success(response.message);
-      authLogin(response.token);
-      navigate("/");
+      await authLogin(response.token);
+      const role = response.user?.role;
+      navigate(role === "admin" || role === "teacher" ? "/manage/books" : "/");
     } else {
       toast.error(response.message);
     }
   };
+
+  const actors = [
+    { key: "student", label: "Student", icon: FaUserGraduate },
+    { key: "teacher", label: "Teacher", icon: FaChalkboardTeacher },
+    { key: "admin", label: "Admin", icon: FaUserShield },
+  ];
+
   return (
     <div
-      className="flex items-center justify-center min-h-screen bg-cover bg-center"
+      className="flex items-center justify-center min-h-screen bg-cover bg-center px-4 py-8"
       style={{ backgroundImage: "url('/src/assets/background_img.jpg')" }}
     >
       <form
         onSubmit={handleSubmit}
-        className="p-10 bg-white/60 rounded shadow-md w-96 space-y-6 backdrop-blur-sm"
+        className="p-8 sm:p-10 bg-white/60 rounded shadow-md w-full max-w-md space-y-6 backdrop-blur-sm"
       >
-        <h1 className="text-2xl font-bold text-center">User Login</h1>
+        <div>
+          <h1 className="text-2xl font-bold text-center">LearnZone Login</h1>
+          <p className="text-center text-sm text-gray-600 mt-2">
+            One login for the whole school. You will be routed to your own area
+            automatically.
+          </p>
+        </div>
+
+        {/* Actor roles */}
+        <div className="grid grid-cols-3 gap-2">
+          {actors.map((actor) => {
+            const Icon = actor.icon;
+            return (
+              <div
+                key={actor.key}
+                className="flex flex-col items-center gap-1 rounded-lg bg-white/70 border border-gray-200 py-3"
+              >
+                <Icon className="text-2xl text-blue-600" />
+                <span className="text-xs font-semibold text-gray-700">
+                  {actor.label}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
         <div className="relative z-0 w-full group">
           <input
             type="email"

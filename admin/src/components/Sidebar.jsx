@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FaFileUpload, FaUsers } from "react-icons/fa";
 import { IoNotificationsSharp } from "react-icons/io5";
 import { ImBooks, ImLibrary } from "react-icons/im";
+import { FaBookOpen } from "react-icons/fa";
 import { IoLogOut } from "react-icons/io5";
 import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
@@ -9,7 +10,8 @@ import { AuthContext } from "../context/AuthContext";
 const Sidebar = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { notificationCount, logout } = useContext(AuthContext);
+  const { notificationCount, logout, userDetails } = useContext(AuthContext);
+  const isAdmin = userDetails?.role === "admin";
 
   const handleLogout = () => {
     logout(navigate);
@@ -41,7 +43,7 @@ const Sidebar = () => {
           } hover:text-blue-400 transition-colors duration-300 ease-linear`}
         >
           <FaFileUpload className="text-lg" />
-          <span className="text-lg font-semibold">Add Book</span>
+          <span className="text-lg font-semibold">Upload Material</span>
         </Link>
 
         <Link
@@ -53,17 +55,17 @@ const Sidebar = () => {
           } hover:text-blue-400 transition-colors duration-300 ease-linear`}
         >
           <ImBooks className="text-lg" />
-          <span className="text-lg font-semibold">All Books</span>
+          <span className="text-lg font-semibold">All Materials</span>
         </Link>
 
         <Link
-          to="/all-users"
+          to="/categories"
           className={`flex items-center space-x-3 ${
-            location.pathname === "/all-users" ? "text-blue-400" : "text-white"
+            location.pathname === "/categories" ? "text-blue-400" : "text-white"
           } hover:text-blue-400 transition-colors duration-300 ease-linear`}
         >
-          <FaUsers className="text-lg" />
-          <span className="text-lg font-semibold">All Users</span>
+          <FaBookOpen className="text-lg" />
+          <span className="text-lg font-semibold">Categories</span>
         </Link>
 
         <Link
@@ -82,6 +84,20 @@ const Sidebar = () => {
             </span>
           )}
         </Link>
+
+        {isAdmin && (
+          <Link
+            to="/all-users"
+            className={`flex items-center space-x-3 ${
+              location.pathname === "/all-users"
+                ? "text-blue-400"
+                : "text-white"
+            } hover:text-blue-400 transition-colors duration-300 ease-linear`}
+          >
+            <FaUsers className="text-lg" />
+            <span className="text-lg font-semibold">All Users</span>
+          </Link>
+        )}
 
         <div
           className="flex items-center space-x-3 cursor-pointer text-white hover:text-red-500 transition-colors duration-300 ease-linear"

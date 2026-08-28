@@ -76,6 +76,19 @@ export const useUserApi = () => {
     }
   };
 
+  const fetchCategories = async () => {
+    try {
+      const response = await api.get("/api/categories/get-all-categories");
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
   const likeBook = async (bookId) => {
     try {
       const response = await api.post(`/api/books/like-book/${bookId}`);
@@ -133,15 +146,170 @@ export const useUserApi = () => {
     }
   };
 
+  const fetchAllDownloadRequests = async () => {
+    try {
+      const response = await api.get(
+        "/api/download-requests/get-all-download-requests"
+      );
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
+  const acceptDownloadRequest = async (id) => {
+    try {
+      const response = await api.put(
+        `/api/download-requests/accept-download-request/${id}`
+      );
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
+  const rejectDownloadRequest = async (id) => {
+    try {
+      const response = await api.put(
+        `/api/download-requests/reject-download-request/${id}`
+      );
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
+  const addBook = async (formData) => {
+    try {
+      const response = await api.post("/api/books/add-book", formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
+  const updateBook = async (id, formData) => {
+    try {
+      const response = await api.put(`/api/books/update-book/${id}`, formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
+  const deleteBook = async (id) => {
+    try {
+      const response = await api.delete(`/api/books/delete-book/${id}`);
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
+  const fetchBookById = async (id) => {
+    try {
+      const response = await api.get(`/api/books/get-book/${id}`);
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
+  const fetchAllUsers = async () => {
+    try {
+      const response = await api.get("/api/auth/users");
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
+  const addCategory = async (name) => {
+    try {
+      const response = await api.post("/api/categories/add-category", { name });
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
+  const deleteCategory = async (id) => {
+    try {
+      const response = await api.delete(`/api/categories/delete-category/${id}`);
+      return response.data;
+    } catch (error) {
+      if (error.response) return error.response.data;
+      return {
+        success: false,
+        message: "Cannot reach server. Make sure the backend is running.",
+      };
+    }
+  };
+
   return {
     register,
     login,
     fetchUserProfile,
     fetchBooks,
     fetchBook,
+    fetchBookById,
+    addBook,
+    updateBook,
+    deleteBook,
+    fetchCategories,
+    addCategory,
+    deleteCategory,
     likeBook,
     unlikeBook,
     createDownloadRequest,
     fetchDownloadRequests,
+    fetchAllDownloadRequests,
+    acceptDownloadRequest,
+    rejectDownloadRequest,
+    fetchAllUsers,
   };
 };

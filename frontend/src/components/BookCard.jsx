@@ -127,22 +127,39 @@ const BookCard = ({ book, user }) => {
   return (
     <div className="border-2 border-gray-200 rounded-lg shadow overflow-hidden p-4 flex flex-col items-center">
       {/* Cover Image */}
-      <img
-        src={`${API_URL}${book.coverImage}`}
-        alt={book.title}
-        className="w-40 h-60 rounded-lg shadow"
-      />
+      <div className="relative w-40 h-60">
+        <img
+          src={`${API_URL}${book.coverImage}`}
+          alt={book.title}
+          className="w-40 h-60 rounded-lg shadow object-cover"
+        />
+        <span
+          className={`absolute top-2 left-2 px-2 py-1 rounded-md text-xs font-semibold text-white ${
+            book.type === "lecture" ? "bg-purple-600" : "bg-green-600"
+          }`}
+        >
+          {book.type === "lecture" ? "Lecture" : "Textbook"}
+        </span>
+      </div>
 
       {/* Book Details */}
       <div className="w-full p-4">
         <h2 className="text-xl font-semibold text-center">{book.title}</h2>
         <p className="text-sm text-gray-600 mt-2">
-          <strong>Author: </strong> {book.author}
+          <strong>
+            {book.type === "lecture" ? "Teacher: " : "Author: "}
+          </strong>{" "}
+          {book.author}
         </p>
         <p className="text-sm text-gray-600 mt-2">
-          <strong>Category: </strong>
+          <strong>Subject: </strong>
           {book.category}
         </p>
+        {book.description && (
+          <p className="text-sm text-gray-500 mt-2 line-clamp-3">
+            {book.description}
+          </p>
+        )}
       </div>
 
       {/* Like Section */}

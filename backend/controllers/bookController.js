@@ -2,10 +2,10 @@ import Book from "../models/Book.js";
 import fs from "fs";
 import path from "path";
 
-// Add a new book
+// Add a new book or lecture
 const addBook = async (req, res) => {
   try {
-    const { title, author, category } = req.body;
+    const { title, author, category, type, description } = req.body;
 
     const coverImage = req.files?.coverImage
       ? `/uploads/${req.files.coverImage[0].filename}`
@@ -23,6 +23,9 @@ const addBook = async (req, res) => {
       title,
       author,
       category,
+      type: ["book", "lecture"].includes(type) ? type : "book",
+      description: description || "",
+      uploadedBy: req.user.id,
       coverImage,
       pdf,
     });

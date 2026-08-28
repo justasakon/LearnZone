@@ -10,10 +10,10 @@ const Hero = () => {
           LearnZone Management System
         </h1>
         <p className="text-lg text-gray-600">
-          Our LearnZone Management System simplifies the process of managing and
-          accessing books. Admins can upload, update, and manage books, while
-          users can explore, like, and request books for reading or downloading.
-          Join us to experience a seamless library experience !
+          LearnZone is your school's digital learning hub. Teachers and admins
+          upload helpful lectures, notes, and textbooks for every subject so
+          students can understand lessons faster and better. Explore, read
+          online, and download materials anytime, anywhere.
         </p>
         <Link
           to="/about"

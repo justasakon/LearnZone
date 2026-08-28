@@ -3,7 +3,8 @@ import DownloadRequest from "../models/DownloadRequest.js";
 // Create a new download request
 const createDownloadRequest = async (req, res) => {
   try {
-    const { bookId, userId } = req.body;
+    const { bookId } = req.body;
+    const userId = req.user.id;
 
     const downloadRequest = new DownloadRequest({
       bookId,

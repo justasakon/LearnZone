@@ -12,6 +12,7 @@ import upload from "../middleware/uploadMiddleware.js";
 import {
   adminMiddleware,
   authMiddleware,
+  teacherOrAdminMiddleware,
 } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
@@ -19,7 +20,7 @@ const router = express.Router();
 router.post(
   "/add-book",
   authMiddleware,
-  adminMiddleware,
+  teacherOrAdminMiddleware,
   upload.fields([
     { name: "coverImage", maxCount: 1 },
     { name: "pdf", maxCount: 1 },
@@ -31,14 +32,19 @@ router.get("/get-book/:id", authMiddleware, getBook);
 router.put(
   "/update-book/:id",
   authMiddleware,
-  adminMiddleware,
+  teacherOrAdminMiddleware,
   upload.fields([
     { name: "coverImage", maxCount: 1 },
     { name: "pdf", maxCount: 1 },
   ]),
   updateBook
 );
-router.delete("/delete-book/:id", authMiddleware, adminMiddleware, deleteBook);
+router.delete(
+  "/delete-book/:id",
+  authMiddleware,
+  teacherOrAdminMiddleware,
+  deleteBook
+);
 router.post("/like-book/:id", authMiddleware, likeBook);
 router.post("/unlike-book/:id", authMiddleware, unlikeBook);
 

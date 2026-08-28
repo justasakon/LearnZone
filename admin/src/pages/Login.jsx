@@ -29,8 +29,8 @@ const Login = () => {
       return;
     }
 
-    if (response.user.role !== "admin") {
-      toast.error("Only admin can login");
+    if (response.user.role !== "admin" && response.user.role !== "teacher") {
+      toast.error("Only teachers and admins can login here");
       return;
     }
 
@@ -47,7 +47,7 @@ const Login = () => {
         onSubmit={handleSubmit}
         className="p-10 bg-white/60 rounded shadow-md w-96 space-y-6 backdrop-blur-sm"
       >
-        <h1 className="text-2xl font-bold text-center">Admin Login</h1>
+        <h1 className="text-2xl font-bold text-center">Staff Login</h1>
         <div className="relative z-0 w-full group">
           <input
             type="email"

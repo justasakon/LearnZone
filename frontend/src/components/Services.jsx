@@ -9,46 +9,46 @@ import registerUser from "../assets/register_user.png";
 
 const services = [
   {
-    name: "Add Book",
+    name: "Upload Material",
     image: addBook,
     description:
-      "Admins can add new books with details and upload files easily.",
+      "Teachers and admins can upload lectures, notes, and textbooks easily.",
   },
   {
-    name: "Edit Book",
+    name: "Edit Material",
     image: editBook,
     description:
-      "Modify book details including title, author, category, cover image, and pdf file.",
+      "Update titles, subjects, cover images, and PDF files whenever needed.",
   },
   {
-    name: "Delete Book",
+    name: "Delete Material",
     image: deleteBook,
-    description: "Remove books from the library when necessary.",
+    description: "Remove outdated or unnecessary materials when required.",
   },
   {
-    name: "Like Book",
+    name: "React",
     image: likeBook,
-    description: "Users can like books they enjoy reading.",
+    description: "Students can react to lectures and materials they find helpful.",
   },
   {
-    name: "Download Book",
+    name: "Download Material",
     image: downloadBook,
-    description: "Approved users can download books for offline reading.",
+    description: "Approved students can download materials for offline study.",
   },
   {
-    name: "Read Book",
+    name: "Read Online",
     image: readBook,
-    description: "Read books online directly through the platform.",
+    description: "Read lectures and textbooks online directly through the platform.",
   },
   {
-    name: "Login User",
+    name: "Student Login",
     image: loginUser,
-    description: "Users can log in to access their personalized library.",
+    description: "Students can log in to access their personalized learning space.",
   },
   {
-    name: "Register User",
+    name: "Create Account",
     image: registerUser,
-    description: "New users can create an account to explore the library.",
+    description: "New students and teachers can create an account to join LearnZone.",
   },
 ];
 

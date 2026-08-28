@@ -12,19 +12,20 @@ const About = () => {
       <div className="md:w-1/2 md:pl-10 mt-8 md:mt-0 space-y-8">
         <h1 className="text-4xl font-bold text-gray-800">About Us</h1>
         <p className="text-lg text-gray-600">
-          Our LearnZone Management System allows administrators to efficiently
-          manage books by adding, editing, and deleting book details. Admins can
-          also oversee registered users and other admins within the system.
+          LearnZone is built for schools to help every student understand their
+          lessons. Teachers and admins upload lectures, notes, and textbooks
+          organised by subject, so learners always have helpful material at
+          their fingertips.
         </p>
         <p className="text-lg text-gray-600">
-          Users can explore a vast collection of books categorized into Romance,
-          Horror, History, and Kids. They can like and read books, as well as
-          request admins for book downloads.
+          Students can browse materials by subject, read them online, react to
+          them, and request downloads for offline study. Teachers can focus on
+          teaching while LearnZone handles organising and sharing the resources.
         </p>
         <p className="text-lg text-gray-600">
-          The admin has the ability to approve or reject book download requests.
-          Once approved, users can download the books. This system ensures a
-          seamless and organized library experience for both admins and users.
+          Teachers and admins approve download requests, ensuring students get
+          the content they need quickly and safely. This system creates a
+          seamless learning experience for both teachers and learners.
         </p>
 
         <button className="inline-block px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-800 transition-colors duration-300 ease-linear cursor-pointer">

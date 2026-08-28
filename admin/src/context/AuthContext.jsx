@@ -6,8 +6,9 @@ import toast from "react-hot-toast";
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const { fetchDownloadRequests } = useAdminApi();
+  const { fetchDownloadRequests, fetchUserProfile } = useAdminApi();
   const [user, setUser] = useState(null);
+  const [userDetails, setUserDetails] = useState(null);
   const [notificationCount, setNotificationCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [isDownloadPageOpen, setIsDownloadPageOpen] = useState(false);
@@ -17,15 +18,27 @@ export const AuthProvider = ({ children }) => {
     if (token) {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
       setUser(true);
+      getUserDetails();
       getDownloadRequests();
     }
     setLoading(false);
   }, []);
 
-  const login = (token) => {
+  const login = async (token) => {
     localStorage.setItem("token", token);
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     setUser(true);
+    await getUserDetails();
+    await getDownloadRequests();
+  };
+
+  const getUserDetails = async () => {
+    const response = await fetchUserProfile();
+    if (response.success) {
+      setUserDetails(response.user);
+    } else {
+      toast.error(response.message);
+    }
   };
 
   const getDownloadRequests = async () => {
@@ -45,13 +58,18 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem("token");
     delete axios.defaults.headers.common["Authorization"];
     setUser(null);
+    setUserDetails(null);
     navigate("/login");
   };
+
+  const isStaff = userDetails?.role === "admin" || userDetails?.role === "teacher";
 
   return (
     <AuthContext.Provider
       value={{
         user,
+        userDetails,
+        isStaff,
         loading,
         login,
         notificationCount: isDownloadPageOpen ? 0 : notificationCount,

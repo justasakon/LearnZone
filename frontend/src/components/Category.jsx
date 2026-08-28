@@ -1,41 +1,59 @@
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import romanceGif from "../assets/romance.gif";
-import horrorGif from "../assets/horror.gif";
-import historyGif from "../assets/history.gif";
-import kidsGif from "../assets/kids.gif";
+import { useUserApi } from "../hooks/useUserApi";
 
-const categories = [
-  { name: "Romance", img: romanceGif },
-  { name: "Horror", img: horrorGif },
-  { name: "History", img: historyGif },
-  { name: "Kids", img: kidsGif },
+const cardColors = [
+  "bg-blue-600",
+  "bg-green-600",
+  "bg-purple-600",
+  "bg-red-600",
+  "bg-yellow-600",
+  "bg-indigo-600",
+  "bg-pink-600",
+  "bg-teal-600",
 ];
 
 const Category = () => {
   const navigate = useNavigate();
+  const { fetchCategories } = useUserApi();
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    loadCategories();
+  }, []);
+
+  const loadCategories = async () => {
+    const response = await fetchCategories();
+    if (response.success) {
+      setCategories(response.categories);
+    }
+  };
 
   const handleCategoryClick = (category) => {
-    navigate(`/books?category=${category.toLowerCase()}`);
+    navigate(`/books?category=${encodeURIComponent(category.toLowerCase())}`);
   };
 
   return (
     <div id="category-section" className="text-center">
-      <h2 className="text-3xl md:text-4xl font-bold text-center mt-20 mb-10 text-gray-800">
-        Book Categories
+      <h2 className="text-3xl md:text-4xl font-bold text-center mt-20 mb-2 text-gray-800">
+        Browse by Subject
       </h2>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
+      <p className="text-gray-600 mb-10">
+        Explore textbooks and lecture notes for every subject.
+      </p>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 px-4">
         {categories.map((category, index) => (
-          <div key={index} className="relative group">
-            <img
-              src={category.img}
-              alt={category.name}
-              className="w-full h-44 object-cover rounded-lg"
-            />
+          <div key={category._id} className="relative group">
             <button
               onClick={() => handleCategoryClick(category.name)}
-              className="absolute bottom-3 left-1/2 transform -translate-x-1/2 bg-white text-black px-4 py-2 rounded shadow-lg opacity-90 group-hover:scale-105 transition-transform duration-300 ease-linear cursor-pointer"
+              className={`w-full h-36 flex flex-col items-center justify-center rounded-lg shadow text-white ${
+                cardColors[index % cardColors.length]
+              } group-hover:scale-105 transition-transform duration-300 ease-linear cursor-pointer`}
             >
-              {category.name} Books
+              <span className="text-5xl font-extrabold mb-2">
+                {category.name.charAt(0).toUpperCase()}
+              </span>
+              <span className="text-lg font-semibold">{category.name}</span>
             </button>
           </div>
         ))}

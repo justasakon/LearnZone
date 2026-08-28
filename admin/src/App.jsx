@@ -9,6 +9,7 @@ import Profile from "./pages/Profile";
 import Dashboard from "./pages/Dashboard";
 import ManageBooks from "./pages/ManageBooks";
 import BookPage from "./pages/BookPage";
+import Categories from "./pages/Categories";
 import AllUsers from "./pages/AllUsers";
 import Notifications from "./pages/Notifications";
 import Login from "./pages/Login";
@@ -38,6 +39,7 @@ const App = () => {
             <Route path="/manage-books" element={<ManageBooks />} />
             <Route path="/manage-books/add" element={<BookPage />} />
             <Route path="/edit-book/:id" element={<BookPage />} />
+            <Route path="/categories" element={<Categories />} />
             <Route path="/all-users" element={<AllUsers />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/notifications" element={<Notifications />} />

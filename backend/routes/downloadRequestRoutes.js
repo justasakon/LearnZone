@@ -8,7 +8,7 @@ import {
 } from "../controllers/downloadRequestController.js";
 import {
   authMiddleware,
-  adminMiddleware,
+  teacherOrAdminMiddleware,
 } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
@@ -17,19 +17,19 @@ router.post("/create-download-request", authMiddleware, createDownloadRequest);
 router.put(
   "/accept-download-request/:id",
   authMiddleware,
-  adminMiddleware,
+  teacherOrAdminMiddleware,
   acceptDownloadRequest
 );
 router.put(
   "/reject-download-request/:id",
   authMiddleware,
-  adminMiddleware,
+  teacherOrAdminMiddleware,
   rejectDownloadRequest
 );
 router.get(
   "/get-all-download-requests",
   authMiddleware,
-  adminMiddleware,
+  teacherOrAdminMiddleware,
   getAllDownloadRequest
 );
 router.get(
